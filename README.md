@@ -1,28 +1,26 @@
-﻿# CardioSense
- 
-**MedCypher Grand Finale 2026** &nbsp;|&nbsp; ðŸ†” Team ID: `HAC10` &nbsp;|&nbsp; ðŸ‘¨â€âš•ï¸ Led by Sivachidambaram Chellappan
----
+# CardioSense
 
-## ðŸš¨ Problem
+## Problem
 
-> Cardiovascular diseases cause 28.1% of all deaths in India and progress silently for yearsâ€”primarily driven by coronary atherosclerosisâ€”without early warning symptoms. Existing diagnostic tests such as CT angiography, carotid Doppler, and treadmill stress tests cost â‚¹2,000â€“â‚¹5,000+ and require specialized equipment and trained clinicians, leaving rural and resource-limited populations without accessible screening. CardioSense provides a simple, ultra-low-cost, non-invasive screening tool that enables frontline health workers to flag at-risk individuals early.
+Cardiovascular diseases cause 28.1% of all deaths in India and progress silently for years, primarily driven by coronary atherosclerosis, without early warning symptoms. Existing diagnostic tests such as CT angiography, carotid Doppler, and treadmill stress tests cost ₹2,000–₹5,000+ and require specialized equipment and trained clinicians, leaving rural and resource-limited populations without accessible screening. CardioSense provides a simple, ultra-low-cost, non-invasive screening tool that enables frontline health workers to flag at-risk individuals early.
 
----
+## Our solution
 
-## ðŸ’¡ Our solution
+CardioSense is a portable, low-cost (~₹2,150–₹2,650 BOM, zero recurring consumables) cardiovascular risk screening device powered by an ESP32 and two synchronized MAX3010x photoplethysmography (PPG) sensors placed over the carotid and radial arteries.
 
-CardioSense is a portable, low-cost (~â‚¹2,150â€“â‚¹2,650 BOM, zero recurring consumables) cardiovascular risk screening device powered by an **ESP32** and two synchronized **MAX3010x** photoplethysmography (PPG) sensors placed over the **carotid** and **radial** arteries.
+**How it works:** At 100 Hz, the ESP32 captures dual-site infrared (IR) pulse waveforms, runs a 3-second contact calibration, applies a 5-point moving average filter with adaptive pulse-foot thresholding, and computes three vascular stiffness and wave-reflection markers in real time:
 
-- âš™ï¸ **How it works:** At 100 Hz, the ESP32 captures dual-site infrared (IR) pulse waveforms, runs a 3-second contact calibration, applies a 5-point moving average filter with adaptive pulse-foot thresholding, and computes three vascular stiffness and wave-reflection markers in real time:
-  - â±ï¸ **Pulse Transit Time (`PTT`):** Microsecond arrival delay between the carotid and radial pulse feet ($t_{\text{radial}} - t_{\text{carotid}}$), acting as a surrogate marker for Pulse Wave Velocity (PWV).
-  - ðŸ“ˆ **Augmentation Index (`AIx`):** Percentage contribution of the reflected wave peak ($P_2$) relative to the primary systolic peak ($P_1$).
-  - ðŸŒŠ **Reflection Index (`RI`):** Normalized strength of the reflected wave relative to the systolic peak ($P_2 / P_1$).
-  - ðŸ“ *(Note: Stiffness Index (`SI`) was intentionally scaled down from the initial 4-parameter design to eliminate manual height measurement at point-of-care while preserving screening accuracy across `PTT`, `AIx`, and `RI`.)*
-- ðŸ¥ **Where it fits in the medical workflow:** Designed as a first-level point-of-care screening tool for Primary Health Centres (PHCs), Ayushman Arogya Mandirs, NGOs, and rural health camps operated by frontline workers (ASHAs, ANMs, Community Health Officers). Individuals flagged with elevated risk indicators are referred to higher-tier clinical facilities for confirmatory diagnostic testing.
+- **Pulse Transit Time (PTT):** Arrival delay between the carotid and radial pulse feet (t_radial − t_carotid), acting as a surrogate marker for Pulse Wave Velocity (PWV).
+- **Augmentation Index (AIx):** Percentage contribution of the reflected wave peak (P2) relative to the primary systolic peak (P1).
+- **Reflection Index (RI):** Normalized strength of the reflected wave relative to the systolic peak (P2/P1).
 
-### ðŸ§  System Architecture
+Note: Stiffness Index (SI) was intentionally scaled down from the initial 4-parameter design to eliminate manual height measurement at point-of-care while preserving screening accuracy across PTT, AIx, and RI.
 
-```text
+**Where it fits in the medical workflow:** Designed as a first-level point-of-care screening tool for Primary Health Centres (PHCs), Ayushman Arogya Mandirs, NGOs, and rural health camps operated by frontline workers (ASHAs, ANMs, Community Health Officers). Individuals flagged with elevated risk indicators are referred to higher-tier clinical facilities for confirmatory diagnostic testing.
+
+## System Architecture
+
+```
    CAROTID PPG SENSOR                         RADIAL PPG SENSOR
    (MAX3010x | I2C0: GPIO 21, 22)             (MAX3010x | I2C1: GPIO 18, 19)
              |                                          |
@@ -59,29 +57,25 @@ CardioSense is a portable, low-cost (~â‚¹2,150â€“â‚¹2,650 BOM, zero
 (Split PPG Waves & Live Metrics)            (115200 Baud | PHC Screening)
 ```
 
----
+## Tech stack
 
-## ðŸ› ï¸ Tech stack
-
-- ðŸ’» **Languages & Firmware Framework:** C / C++ (Arduino Core for ESP32)
-- ðŸ”Œ **Microcontroller:** ESP32 (dual hardware I2C buses at 400 kHz: `Wire` on GPIO 21/22 and `Wire1` on GPIO 18/19)
-- ðŸ“¡ **Sensors & Display Hardware:**
-  - 2Ã— MAX30102 / MAX30105 optical PPG sensors (Carotid site on `I2C0`, Radial site on `I2C1`; IR LED amplitude `0x20`)
-  - 0.96" SSD1306 128Ã—64 monochrome I2C OLED display (`I2C0`)
-- ðŸ§® **Embedded Signal Processing & Libraries:**
-  - `Wire.h` (dual-bus hardware I2C communication)
-  - `MAX30105.h` (SparkFun MAX3010x optical pulse acquisition)
-  - `U8g2lib.h` (U8g2 split-screen real-time PPG waveform rendering and parameter UI)
+- **Languages & Firmware Framework:** C / C++ (Arduino Core for ESP32)
+- **Microcontroller:** ESP32 (dual hardware I2C buses at 400 kHz: Wire on GPIO 21/22 and Wire1 on GPIO 18/19)
+- **Sensors & Display Hardware:**
+  - 2× MAX30102 / MAX30105 optical PPG sensors (Carotid site on I2C0, Radial site on I2C1; IR LED amplitude 0x20)
+  - 0.96" SSD1306 128×64 monochrome I2C OLED display (I2C0)
+- **Embedded Signal Processing & Libraries:**
+  - Wire.h (dual-bus hardware I2C communication)
+  - MAX30105.h (SparkFun MAX3010x optical pulse acquisition)
+  - U8g2lib.h (U8g2 split-screen real-time PPG waveform rendering and parameter UI)
   - Deterministic on-device DSP pipeline (100 Hz sampling, 5-sample moving average filter, 8-second adaptive foot thresholding, refractory gating, and exponential smoothing)
-- ðŸ“´ **Models & External APIs:** None requiredâ€”all signal filtering and parameter extraction execute locally on the ESP32 with zero internet dependency.
+- **Models & External APIs:** None required. All signal filtering and parameter extraction execute locally on the ESP32 with zero internet dependency.
 
----
+## How to run it
 
-## ðŸš€ How to run it
+Step by step, from a fresh clone to a working demo.
 
 ```bash
-# Step by step, from a fresh clone to a working demo.
-
 # 1. Clone the repository
 git clone https://github.com/harishk2086/CardioSense.git
 cd CardioSense
@@ -106,34 +100,30 @@ arduino-cli upload -p /dev/ttyUSB0 --fqbn esp32:esp32:esp32 hardware/firmware/
 #    - Hold still for the 3-second OLED calibration bar to complete and view live PTT, AIx, RI & HR
 ```
 
----
-
-## ðŸ“Š Current status
+## Current status
 
 | Feature | Status |
 |---|---|
-| Dual-bus synchronized carotid & radial PPG acquisition (100 Hz) | ðŸŸ¢ Working |
-| 3-second contact auto-calibration & auto-reset on sensor removal | ðŸŸ¢ Working |
-| 5-point moving average filtering & adaptive pulse-foot detection | ðŸŸ¢ Working |
-| Real-time computation & smoothing of PTT, AIx, RI, and HR | ðŸŸ¢ Working |
-| Split-screen live PPG waveforms & metric readout on 128Ã—64 OLED | ðŸŸ¢ Working |
-| Automated on-device risk tier classification (Lower / Intermediate / Higher) | ðŸŸ¡ In progress |
-| Ergonomic sensor clips/housing to reduce ambient light & motion artifacts | ðŸŸ¡ In progress |
-| Clinical pilot study & population reference cut-off calibration | â³ Pending |
-| Regional-language OLED prompts for frontline health workers | â³ Pending |
+| Dual-bus synchronized carotid & radial PPG acquisition (100 Hz) | Working |
+| 3-second contact auto-calibration & auto-reset on sensor removal | Working |
+| 5-point moving average filtering & adaptive pulse-foot detection | Working |
+| Real-time computation & smoothing of PTT, AIx, RI, and HR | Working |
+| Split-screen live PPG waveforms & metric readout on 128×64 OLED | Working |
+| Automated on-device risk tier classification (Lower / Intermediate / Higher) | In progress |
+| Ergonomic sensor clips/housing to reduce ambient light & motion artifacts | In progress |
+| Clinical pilot study & population reference cut-off calibration | Pending |
+| Regional-language OLED prompts for frontline health workers | Pending |
 
----
+## Datasets, APIs and credits
 
-## ðŸ“š Datasets, APIs and credits
+**No real patient data is used or stored.** All pulse waveform processing and parameter calculations run live in volatile memory on the ESP32.
 
-- ðŸ”’ **No real patient data is used or stored.** All pulse waveform processing and parameter calculations run live in volatile memory on the ESP32.
-- ðŸ“¦ **Open-Source Libraries & Cores:**
-  - [SparkFun MAX3010x Pulse and Proximity Sensor Library](https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library) â€” optical sensor initialization and IR sample acquisition (`MAX30105.h`).
-  - [U8g2 Monochrome Graphics Library](https://github.com/olikraus/u8g2) â€” SSD1306 128Ã—64 OLED text and real-time waveform rendering (`U8g2lib.h`).
-  - [Arduino Core for ESP32](https://github.com/espressif/arduino-esp32) â€” dual hardware `Wire` / `Wire1` I2C drivers and microsecond timing (`micros()`).
-- ðŸ©º **Clinical & Physiological References:** Full citations and study summaries are documented in [`docs/research/references.md`](docs/research/references.md) (covering Betge et al. 2017, Brillante et al. 2008, Vlachopoulos et al. 2010, Clarenbach et al. 2012, Busati et al. 2025, Ouyang et al. 2021, and Jyotsna et al. 2008).
+**Open-Source Libraries & Cores:**
 
----
+- [SparkFun MAX3010x Pulse and Proximity Sensor Library](https://github.com/sparkfun/SparkFun_MAX3010x_Sensor_Library): optical sensor initialization and IR sample acquisition (MAX30105.h).
+- [U8g2 Monochrome Graphics Library](https://github.com/olikraus/u8g2): SSD1306 128×64 OLED text and real-time waveform rendering (U8g2lib.h).
+- [Arduino Core for ESP32](https://github.com/espressif/arduino-esp32): dual hardware Wire / Wire1 I2C drivers and microsecond timing (micros()).
 
-<sub>ðŸ”’ Private repository. Visible only to this team and the PANACEA admins.</sub>
+**Clinical & Physiological References:** Full citations and study summaries are documented in [docs/research/Clinical Research & Literature References](https://github.com/harishk2086/CardioSense/blob/main/docs/research/Clinical%20Research%20%26%20Literature%20References.md) (covering Betge et al. 2017, Brillante et al. 2008, Vlachopoulos et al. 2010, Clarenbach et al. 2012, Busati et al. 2025, Ouyang et al. 2021, and Jyotsna et al. 2008).
 
+Private repository. Visible only to this team and the PANACEA admins.
