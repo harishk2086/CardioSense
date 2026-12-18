@@ -1,0 +1,49 @@
+# Secrets: never commit these
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service-account*.json
+secrets/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# Node / web
+node_modules/
+dist/
+build/
+.next/
+
+# Mobile
+.gradle/
+local.properties
+Pods/
+*.apk
+*.aab
+
+# Arduino / PlatformIO
+.pio/
+*.elf
+
+# Large data and model weights (link them from Google Drive in the README)
+data/raw/
+*.h5
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.zip
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
