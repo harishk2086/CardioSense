@@ -1,18 +1,6 @@
-﻿# ðŸ«€ CardioSense
-
-ðŸ† **MedCypher Grand Finale 2026** &nbsp;|&nbsp; ðŸ†” Team ID: `HAC10` &nbsp;|&nbsp; ðŸ‘¨â€âš•ï¸ Led by Sivachidambaram Chellappan
-
----
-
-## ðŸ‘¥ Team
-
-| Name | Role | College and course | GitHub |
-|---|---|---|---|
-| Sivachidambaram Chellappan | Team Lead | PSPMCHRI, MBBS, 2nd year | @drscmaster |
-| Pradheep Sivakumar | Clinical Research & Cardiovascular Analysis | PSPMCHRI, MBBS, 2nd year | _@username_ |
-| Harish K | Hardware & Embedded Systems | St. Joseph's College of Engineering, ECE, 3rd year | @harishk2086 |
-| Amirtha Varshini Sivakumar | Software Developer | St. Joseph's Institute of Technology, CSE, 3rd year | @amirvarsh77 |
-
+﻿# CardioSense
+ 
+**MedCypher Grand Finale 2026** &nbsp;|&nbsp; ðŸ†” Team ID: `HAC10` &nbsp;|&nbsp; ðŸ‘¨â€âš•ï¸ Led by Sivachidambaram Chellappan
 ---
 
 ## ðŸš¨ Problem
